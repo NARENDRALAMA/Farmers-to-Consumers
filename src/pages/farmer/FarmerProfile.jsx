@@ -17,16 +17,16 @@ const FarmerProfile = () => {
   const [isEditing, setIsEditing] = useState(false);
   const [formData, setFormData] = useState({
     name: "Green Valley Farm",
-    owner: "John Smith",
-    location: "Santa Clara Valley, CA",
+    owner: "Kazi Wasif",
+    location: "157/161 Gloucester St, The Rocks NSW 2000",
     description:
       "Family-owned organic farm specializing in fresh vegetables and herbs. Certified organic since 2015.",
     specialties: ["Organic Vegetables", "Fresh Herbs", "Seasonal Fruits"],
     established: 2010,
     certifications: ["USDA Organic", "Non-GMO Project Verified"],
     contact: {
-      phone: "(555) 123-4567",
-      email: "john@greenvalleyfarm.com",
+      phone: "0451898454",
+      email: "kaziwasifmuhammad@gmail.com",
     },
     image:
       "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=400&h=300&fit=crop",
@@ -96,16 +96,16 @@ const FarmerProfile = () => {
     // Reset form data to original values
     setFormData({
       name: "Green Valley Farm",
-      owner: "John Smith",
-      location: "Santa Clara Valley, CA",
+      owner: "Kazi Wasif",
+      location: "157/161 Gloucester St, The Rocks NSW 2000",
       description:
         "Family-owned organic farm specializing in fresh vegetables and herbs. Certified organic since 2015.",
       specialties: ["Organic Vegetables", "Fresh Herbs", "Seasonal Fruits"],
       established: 2010,
       certifications: ["USDA Organic", "Non-GMO Project Verified"],
       contact: {
-        phone: "(555) 123-4567",
-        email: "john@greenvalleyfarm.com",
+        phone: "0451898454",
+        email: "kaziwasifmuhammad@gmail.com",
       },
       image:
         "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=400&h=300&fit=crop",

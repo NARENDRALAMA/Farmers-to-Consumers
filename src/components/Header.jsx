@@ -1,13 +1,32 @@
-import { ShoppingCart, User, Menu, X } from "lucide-react";
-import { useState } from "react";
+import { ShoppingCart, User, Menu, X, LogIn, UserPlus } from "lucide-react";
+import { useState, useRef, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useSelector } from "react-redux";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [userRole, setUserRole] = useState("consumer"); // Mock user role
+  const [isProfileDropdownOpen, setIsProfileDropdownOpen] = useState(false);
   const location = useLocation();
   const cartItems = useSelector((state) => state.cart.itemCount);
+  const profileDropdownRef = useRef(null);
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (
+        profileDropdownRef.current &&
+        !profileDropdownRef.current.contains(event.target)
+      ) {
+        setIsProfileDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
 
   const isActive = (path) => location.pathname === path;
 
@@ -94,10 +113,37 @@ const Header = () => {
               </Link>
             )}
 
-            {/* User Profile */}
-            <button className="p-2 text-gray-600 hover:text-green-600 transition-colors">
-              <User className="w-6 h-6" />
-            </button>
+            {/* User Profile Dropdown */}
+            <div className="relative" ref={profileDropdownRef}>
+              <button
+                onClick={() => setIsProfileDropdownOpen(!isProfileDropdownOpen)}
+                className="p-2 text-gray-600 hover:text-green-600 transition-colors relative"
+              >
+                <User className="w-6 h-6" />
+              </button>
+
+              {/* Dropdown Menu */}
+              {isProfileDropdownOpen && (
+                <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-2 z-50">
+                  <Link
+                    to="/login"
+                    onClick={() => setIsProfileDropdownOpen(false)}
+                    className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+                  >
+                    <LogIn className="w-4 h-4 mr-3 text-green-600" />
+                    Login
+                  </Link>
+                  <Link
+                    to="/signup"
+                    onClick={() => setIsProfileDropdownOpen(false)}
+                    className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 transition-colors"
+                  >
+                    <UserPlus className="w-4 h-4 mr-3 text-green-600" />
+                    Sign Up
+                  </Link>
+                </div>
+              )}
+            </div>
 
             {/* Mobile menu button */}
             <button

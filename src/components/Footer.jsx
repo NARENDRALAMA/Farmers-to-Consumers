@@ -94,16 +94,16 @@ const Footer = () => {
               <div className="flex items-center space-x-3">
                 <MapPin className="w-5 h-5 text-green-400" />
                 <span className="text-gray-300">
-                  San Francisco Bay Area, CA
+                  157/161 Gloucester St, The Rocks NSW 2000
                 </span>
               </div>
               <div className="flex items-center space-x-3">
                 <Phone className="w-5 h-5 text-green-400" />
-                <span className="text-gray-300">(555) 123-FARM</span>
+                <span className="text-gray-300">0451898454</span>
               </div>
               <div className="flex items-center space-x-3">
                 <Mail className="w-5 h-5 text-green-400" />
-                <span className="text-gray-300">hello@farmfresh.com</span>
+                <span className="text-gray-300">kaziwasifmuhammad@gmail.com</span>
               </div>
             </div>
           </div>

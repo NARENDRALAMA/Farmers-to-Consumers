@@ -63,7 +63,7 @@ const ImageUpload = ({
       {label && (
         <label className="block text-sm font-medium text-gray-700">
           {label}
-          {required && <span className="text-red-500 ml-1">*</span>}
+          {required && <span className="ml-1 text-red-500">*</span>}
         </label>
       )}
 
@@ -85,19 +85,19 @@ const ImageUpload = ({
             <img
               src={preview}
               alt="Preview"
-              className="mx-auto h-32 w-32 object-cover rounded-lg"
+              className="object-cover w-32 h-32 mx-auto rounded-lg"
             />
             <button
               type="button"
               onClick={removeImage}
-              className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full p-1 hover:bg-red-600"
+              className="absolute p-1 text-white bg-red-500 rounded-full -top-2 -right-2 hover:bg-red-600"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
         ) : (
           <div className="space-y-2">
-            <ImageIcon className="mx-auto h-12 w-12 text-gray-400" />
+            <ImageIcon className="w-12 h-12 mx-auto text-gray-400" />
             <div className="text-sm text-gray-600">
               <label className="cursor-pointer">
                 <span className="font-medium text-green-600 hover:text-green-500">
@@ -126,4 +126,3 @@ const ImageUpload = ({
 };
 
 export default ImageUpload;
-
